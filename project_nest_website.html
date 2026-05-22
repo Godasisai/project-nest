@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROJECT NEST — IEEE & AI Projects</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4A853;
+    --gold-light: #F2D08A;
+    --dark: #0A0A0F;
+    --dark2: #12121A;
+    --dark3: #1C1C28;
+    --accent: #5B6BF8;
+    --accent2: #A78BFA;
+    --text: #E8E6F0;
+    --muted: #8A8799;
+    --border: rgba(255,255,255,0.07);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  section { scroll-margin-top: 80px; }
+  #projects { scroll-margin-top: 85px; }
+  #videos { scroll-margin-top: 85px; }
+  #about { scroll-margin-top: 85px; }
+  #reviews { scroll-margin-top: 85px; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+  h1,h2,h3,h4,nav,.btn { font-family: 'Syne', sans-serif; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 6%;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px; }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--gold); color: #0A0A0F;
+    padding: .55rem 1.4rem; border-radius: 50px;
+    text-decoration: none; font-size: 0.9rem; font-weight: 700;
+    transition: opacity .2s;
+  }
+  .nav-cta:hover { opacity: .85; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 9rem 6% 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(91,107,248,0.12) 0%, transparent 65%),
+                radial-gradient(ellipse 50% 40% at 80% 80%, rgba(167,139,250,0.08) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.03;
+    background-image: linear-gradient(var(--text) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--text) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(212,168,83,0.12); border: 1px solid rgba(212,168,83,0.3);
+    color: var(--gold); padding: .4rem 1rem; border-radius: 50px;
+    font-size: .82rem; font-weight: 600; letter-spacing: .5px;
+    margin-bottom: 2rem;
+  }
+  .hero h1 {
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 800; line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    font-size: 1.15rem; color: var(--muted); max-width: 600px;
+    margin: 0 auto 2.5rem; line-height: 1.7;
+  }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    padding: .8rem 2rem; border-radius: 50px; font-size: .95rem;
+    font-weight: 700; text-decoration: none; display: inline-block;
+    cursor: pointer; border: none; transition: all .2s;
+  }
+  .btn-primary { background: var(--gold); color: #0A0A0F; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,168,83,0.4); }
+  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;
+    margin-top: 4rem; position: relative;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-size: 2.2rem; font-weight: 800; font-family:'Syne',sans-serif; color: var(--text); }
+  .stat-label { font-size: .82rem; color: var(--muted); margin-top: .2rem; letter-spacing: .5px; }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 6%; }
+  .section-tag {
+    display: inline-block;
+    color: var(--gold); font-size: .82rem; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 800;
+    letter-spacing: -1px; margin-bottom: 1rem; line-height: 1.1;
+  }
+  .section-sub { color: var(--muted); font-size: 1.05rem; max-width: 560px; line-height: 1.65; }
+
+  /* ── WHY US ── */
+  .why { background: var(--dark2); }
+  .why-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .why-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .why-card {
+    background: var(--dark3); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.5rem;
+    transition: border-color .25s, transform .25s;
+  }
+  .why-card:hover { border-color: rgba(212,168,83,0.3); transform: translateY(-3px); }
+  .why-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: rgba(212,168,83,0.12); display: flex;
+    align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1rem;
+  }
+  .why-card h4 { font-size: .95rem; font-weight: 700; margin-bottom: .4rem; }
+  .why-card p { font-size: .85rem; color: var(--muted); line-height: 1.55; }
+
+  /* ── DOMAINS ── */
+  .domains-grid {
+    display: flex; flex-wrap: wrap; gap: .75rem;
+    margin-top: 2.5rem;
+  }
+  .domain-pill {
+    padding: .55rem 1.2rem; border-radius: 50px;
+    border: 1px solid var(--border); font-size: .85rem;
+    color: var(--muted); cursor: default; transition: all .2s;
+  }
+  .domain-pill:hover { border-color: var(--accent2); color: var(--accent2); }
+  .domain-pill.active { border-color: var(--gold); color: var(--gold); background: rgba(212,168,83,0.08); }
+
+  /* ── PROJECTS ── */
+  .projects { background: var(--dark2); }
+  .projects-filter { display: flex; gap: .6rem; flex-wrap: wrap; margin: 2rem 0; }
+  .filter-btn {
+    padding: .4rem 1.1rem; border-radius: 50px; font-size: .82rem;
+    font-weight: 600; border: 1px solid var(--border); background: transparent;
+    color: var(--muted); cursor: pointer; transition: all .2s;
+    font-family: 'Syne', sans-serif;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: rgba(91,107,248,0.15); border-color: var(--accent);
+    color: var(--accent2);
+  }
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.2rem;
+  }
+  .project-card {
+    background: var(--dark3); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.5rem;
+    transition: border-color .25s, transform .25s;
+    cursor: default;
+  }
+  .project-card:hover { border-color: rgba(91,107,248,0.35); transform: translateY(-3px); }
+  .project-card .badge {
+    display: inline-block; padding: .25rem .7rem; border-radius: 50px;
+    font-size: .75rem; font-weight: 700; margin-bottom: .9rem;
+  }
+  .badge-dl { background: rgba(91,107,248,0.15); color: #818CF8; }
+  .badge-ml { background: rgba(16,185,129,0.12); color: #6EE7B7; }
+  .badge-nlp { background: rgba(245,158,11,0.12); color: #FCD34D; }
+  .badge-yolo { background: rgba(239,68,68,0.12); color: #FCA5A5; }
+  .project-card h4 { font-size: .92rem; font-weight: 600; line-height: 1.4; color: var(--text); }
+  .project-sno { font-size: .78rem; color: var(--muted); margin-top: .5rem; }
+  .hidden { display: none; }
+
+  /* ── VIDEOS SHOWCASE ── */
+  .videos { background: var(--dark); }
+  .videos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .video-card {
+    background: var(--dark3); border: 1px solid var(--border);
+    border-radius: 20px; overflow: hidden;
+    transition: transform .3s, border-color .3s;
+  }
+  .video-card:hover { transform: translateY(-5px); border-color: rgba(212,168,83,0.3); }
+  .video-thumb {
+    width: 100%; aspect-ratio: 16/9;
+    background: linear-gradient(135deg, var(--dark2) 0%, #1a1a2e 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    cursor: pointer;
+  }
+  .video-thumb video {
+    width: 100%; height: 100%; object-fit: cover;
+    display: block;
+  }
+  .play-overlay {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(10,10,15,0.45);
+    transition: background .2s;
+    pointer-events: none;
+  }
+  .video-thumb:hover .play-overlay { background: rgba(10,10,15,0.25); }
+  .play-btn {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: rgba(212,168,83,0.9);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .play-btn svg { width: 22px; height: 22px; fill: #0A0A0F; margin-left: 3px; }
+  .video-info { padding: 1.2rem 1.3rem; }
+  .video-info h4 { font-size: .95rem; font-weight: 600; margin-bottom: .3rem; }
+  .video-info p { font-size: .82rem; color: var(--muted); }
+  .video-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: .6rem;
+  }
+  .video-placeholder svg { opacity: .3; }
+  .video-placeholder span { font-size: .8rem; color: var(--muted); }
+
+  /* ── REVIEWS SECTION ── */
+  .reviews { background: var(--dark2); }
+  .reviews-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 3rem; }
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem; margin-bottom: 3rem;
+  }
+  .review-card {
+    background: var(--dark3); border: 1px solid var(--border);
+    border-radius: 20px; padding: 1.8rem;
+    transition: border-color .25s;
+  }
+  .review-card:hover { border-color: rgba(212,168,83,0.25); }
+  .review-stars { display: flex; gap: .2rem; margin-bottom: 1rem; }
+  .star { color: var(--gold); font-size: 1rem; }
+  .review-text { font-size: .92rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.3rem; }
+  .reviewer { display: flex; align-items: center; gap: .8rem; }
+  .reviewer-av {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: .85rem; font-family: 'Syne', sans-serif;
+  }
+  .reviewer-name { font-size: .9rem; font-weight: 600; }
+  .reviewer-role { font-size: .78rem; color: var(--muted); }
+  .review-video-badge {
+    display: inline-flex; align-items: center; gap: .4rem;
+    background: rgba(91,107,248,0.12); border: 1px solid rgba(91,107,248,0.25);
+    color: #818CF8; padding: .2rem .7rem; border-radius: 50px;
+    font-size: .75rem; font-weight: 600; margin-top: .8rem;
+  }
+
+  /* ── UPLOAD FORM ── */
+  .upload-form {
+    background: var(--dark3); border: 1px solid var(--border);
+    border-radius: 24px; padding: 2.5rem; max-width: 680px;
+  }
+  .upload-form h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: .4rem; }
+  .upload-form .sub { font-size: .9rem; color: var(--muted); margin-bottom: 2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: .45rem; }
+  .form-group label { font-size: .82rem; font-weight: 600; color: var(--muted); letter-spacing: .3px; }
+  .form-group input, .form-group select, .form-group textarea {
+    background: var(--dark2); border: 1px solid var(--border);
+    color: var(--text); padding: .75rem 1rem; border-radius: 10px;
+    font-size: .9rem; font-family: 'DM Sans', sans-serif;
+    transition: border-color .2s; outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group select option { background: var(--dark2); }
+  .stars-rating { display: flex; gap: .4rem; }
+  .stars-rating .star-btn {
+    background: none; border: none; cursor: pointer;
+    font-size: 1.6rem; color: var(--border); transition: color .15s;
+  }
+  .stars-rating .star-btn.lit { color: var(--gold); }
+
+  /* video upload zone */
+  .video-upload-zone {
+    border: 2px dashed rgba(212,168,83,0.25); border-radius: 14px;
+    padding: 2.5rem 1.5rem; text-align: center;
+    cursor: pointer; transition: border-color .2s, background .2s;
+    position: relative; margin-bottom: 1rem;
+  }
+  .video-upload-zone:hover, .video-upload-zone.drag { border-color: var(--gold); background: rgba(212,168,83,0.04); }
+  .video-upload-zone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; z-index: 2; }
+  .upload-icon { font-size: 2.2rem; margin-bottom: .6rem; }
+  .upload-title { font-size: .95rem; font-weight: 600; margin-bottom: .3rem; }
+  .upload-note { font-size: .8rem; color: var(--muted); }
+  .video-preview-wrap { display: none; margin-bottom: 1rem; }
+  .video-preview-wrap video {
+    width: 100%; border-radius: 10px; max-height: 220px;
+    background: var(--dark2);
+  }
+  .video-name { font-size: .82rem; color: var(--gold); margin-top: .4rem; }
+  .progress-bar-wrap { height: 4px; background: var(--border); border-radius: 4px; margin-top: .5rem; display: none; }
+  .progress-bar { height: 100%; width: 0; background: var(--gold); border-radius: 4px; transition: width .3s; }
+  .submit-area { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .submit-area .btn { min-width: 160px; text-align: center; font-family: 'Syne', sans-serif; }
+  .submit-note { font-size: .8rem; color: var(--muted); }
+  .success-msg {
+    display: none; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.25);
+    color: #6EE7B7; padding: 1rem 1.2rem; border-radius: 10px;
+    font-size: .9rem; margin-top: 1rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 3rem 6%; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  footer .logo { font-family: 'Syne',sans-serif; font-weight: 800; font-size: 1.1rem; }
+  footer .logo span { color: var(--gold); }
+  footer p { font-size: .82rem; color: var(--muted); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp .7s ease both; }
+  .fade-up.d1 { animation-delay: .1s; }
+  .fade-up.d2 { animation-delay: .2s; }
+  .fade-up.d3 { animation-delay: .3s; }
+  .fade-up.d4 { animation-delay: .4s; }
+
+  @media(max-width:768px){
+    .why-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .why-cards { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    nav .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div style="background:#1a1a0a; border-bottom:1px solid rgba(212,168,83,0.2); padding:.45rem 6%; display:flex; align-items:center; justify-content:center; gap:1.5rem; flex-wrap:wrap;">
+  <a href="https://wa.me/917981184638" target="_blank" rel="noopener"
+     style="display:inline-flex; align-items:center; gap:.5rem; text-decoration:none; color:var(--gold); font-size:.85rem; font-family:'Syne',sans-serif; font-weight:600;">
+    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="#25D366">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    Chat on WhatsApp
+  </a>
+  <span style="color:rgba(212,168,83,0.3); font-size:.85rem;">|</span>
+  <a href="tel:+917981184638"
+     style="display:inline-flex; align-items:center; gap:.5rem; text-decoration:none; color:var(--muted); font-size:.85rem; font-family:'DM Sans',sans-serif;">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.17 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/>
+    </svg>
+    +91 79811 84638
+  </a>
+</div>
+
+<!-- NAV -->
+<nav style="top:37px;">
+  <div class="nav-logo" style="display:flex;align-items:center;gap:.65rem;"><img src="logo.jpg" alt="Project Nest Logo" style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid rgba(212,168,83,0.4);">PROJECT <span>NEST</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#videos">Showcase</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <a href="#reviews" class="nav-cta">Submit Review</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div style="position:relative; z-index:1;">
+    <div class="hero-badge fade-up">⚡ Premier IEEE & AI Project Hub</div>
+    <h1 class="fade-up d1">
+      Build the Future<br>with <span class="highlight">PROJECT NEST</span>
+    </h1>
+    <p class="fade-up d2">
+      Your trusted partner for IEEE, real-time, and application-based academic projects.
+      AI · ML · Deep Learning · IoT · Full Stack — all under one roof.
+    </p>
+    <div class="hero-btns fade-up d3">
+      <a href="#projects" class="btn btn-primary" onclick="event.preventDefault();document.getElementById('projects').scrollIntoView({behavior:'smooth',block:'start'});">Explore Projects</a>
+      <a href="#videos" class="btn btn-ghost" onclick="event.preventDefault();document.getElementById('videos').scrollIntoView({behavior:'smooth',block:'start'});">Watch Reviews</a>
+    </div>
+    <div class="hero-stats fade-up d4">
+      <div class="stat"><div class="stat-num">122+</div><div class="stat-label">IEEE Titles</div></div>
+      <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Domains</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Source Code</div></div>
+      <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Mentorship</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="about">
+  <div class="why-inner">
+    <div>
+      <span class="section-tag">Why Choose Us</span>
+      <h2 class="section-title">Everything you need to <span style="color:var(--gold)">succeed</span></h2>
+      <p class="section-sub">
+        From IEEE base paper to final viva — we support every step.
+        Practical, mentored, and industry-aligned project development for B.Tech, M.Tech, MCA, MSc, Degree & Diploma students.
+      </p>
+      <div class="domains-grid" style="margin-top:2rem;">
+        <span class="domain-pill active">AI & ML</span>
+        <span class="domain-pill active">Deep Learning</span>
+        <span class="domain-pill">NLP</span>
+        <span class="domain-pill">IoT</span>
+        <span class="domain-pill">Data Science</span>
+        <span class="domain-pill">Full Stack</span>
+        <span class="domain-pill">AWS & Cloud</span>
+        <span class="domain-pill">Computer Vision</span>
+      </div>
+    </div>
+    <div class="why-cards">
+      <div class="why-card">
+        <div class="why-icon">🎯</div>
+        <h4>Latest IEEE Titles</h4>
+        <p>122+ curated Python IEEE extension projects updated with the latest research.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💻</div>
+        <h4>Complete Source Code</h4>
+        <p>Full source code, documentation, PPT and viva prep included with every project.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🤝</div>
+        <h4>End-to-End Guidance</h4>
+        <p>From domain explanation to algorithm metric analysis — we've got you covered.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📊</div>
+        <h4>Metric Explanations</h4>
+        <p>Accuracy, Precision, Recall, F1-Score, MSE, MAE — all graphs explained.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💰</div>
+        <h4>Affordable Packages</h4>
+        <p>Best quality at student-friendly pricing. No compromise on support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
+    <div>
+      <span class="section-tag">Project Catalog</span>
+      <h2 class="section-title">122+ IEEE <span style="color:var(--gold)">Titles</span></h2>
+    </div>
+    <p class="section-sub" style="font-size:.9rem;">Filter by domain to find your project.</p>
+  </div>
+  <div class="projects-filter">
+    <button class="filter-btn active" onclick="filterProjects('ALL',this)">All</button>
+    <button class="filter-btn" onclick="filterProjects('DL',this)">Deep Learning</button>
+    <button class="filter-btn" onclick="filterProjects('ML',this)">Machine Learning</button>
+    <button class="filter-btn" onclick="filterProjects('NLP',this)">NLP</button>
+    <button class="filter-btn" onclick="filterProjects('YOLO',this)">YOLO</button>
+  </div>
+  <div class="projects-grid" id="projectsGrid"></div>
+</section>
+
+<!-- VIDEO SHOWCASE -->
+<section class="videos" id="videos">
+  <span class="section-tag">Student Work</span>
+  <h2 class="section-title">Project <span style="color:var(--gold)">Showcase</span></h2>
+  <p class="section-sub">Watch real project demos uploaded by our students. Proof of quality, built by you.</p>
+  <div class="videos-grid" id="videosGrid">
+    <!-- demo cards -->
+    <div class="video-card">
+      <div class="video-thumb">
+        <video src="video1.mp4" controls style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+      </div>
+      <div class="video-info"><h4>AI-Powered Construction Safety System</h4><p>Sai Krishna · B.Tech CSE · PPE Detection & ML Analytics</p></div>
+    </div>
+    <div class="video-card">
+      <div class="video-thumb">
+        <video src="video2.mp4" controls style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+      </div>
+      <div class="video-info"><h4>AI Speech Emotion Recognition — HuBERT-Large</h4><p>Divya Lakshmi · M.Tech AI · 98.75% Accuracy · NLP & Deep Learning</p></div>
+    </div>
+    <div class="video-card">
+      <div class="video-thumb">
+        <video src="video3.mp4" controls style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+      </div>
+      <div class="video-info"><h4>NeuroScan AI — Brain Tumor Classification from MRI</h4><p>Ravi Teja · B.Tech ECE · CNN · VGG-16 · ResNet-50</p></div>
+    </div>
+  </div>
+  <div id="userVideosGrid" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.5rem; margin-top:1.5rem;"></div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-header">
+    <div>
+      <span class="section-tag">Testimonials</span>
+      <h2 class="section-title">What Our <span style="color:var(--gold)">Students Say</span></h2>
+    </div>
+  </div>
+
+  <!-- existing reviews -->
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Project Nest helped me complete my final year project with full documentation and support. The mentor explained every module in detail — I cleared my viva with confidence!"</p>
+      <div class="reviewer">
+        <div class="reviewer-av" style="background:rgba(91,107,248,0.15);color:#818CF8;">RK</div>
+        <div><div class="reviewer-name">Rahul K.</div><div class="reviewer-role">B.Tech CSE · YOLO Project</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Excellent support! Got my Deep Learning project on breast cancer detection done in time. The accuracy metrics and graph explanations were very thorough."</p>
+      <div class="reviewer">
+        <div class="reviewer-av" style="background:rgba(16,185,129,0.12);color:#6EE7B7;">PS</div>
+        <div><div class="reviewer-name">Priya S.</div><div class="reviewer-role">M.Tech · Deep Learning Project</div></div>
+      </div>
+      <div class="review-video-badge">▶ Video review uploaded</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">"The internship program was really helpful. Practical implementation with real datasets made it easy to understand the project flow. Highly recommend PROJECT NEST."</p>
+      <div class="reviewer">
+        <div class="reviewer-av" style="background:rgba(245,158,11,0.12);color:#FCD34D;">AM</div>
+        <div><div class="reviewer-name">Arjun M.</div><div class="reviewer-role">MCA · NLP & ML Project</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- user reviews display -->
+  <div id="userReviewsGrid" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.5rem; margin-bottom:2rem;"></div>
+
+  <!-- UPLOAD FORM -->
+  <div class="upload-form" id="reviewForm">
+    <h3>Share Your Experience</h3>
+    <p class="sub">Upload a short video review (up to 5 minutes) and let future students see the real impact of PROJECT NEST.</p>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="rName" placeholder="e.g. Rahul Kumar">
+      </div>
+      <div class="form-group">
+        <label>College / Course</label>
+        <input type="text" id="rCourse" placeholder="e.g. B.Tech CSE, JNTU">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Project Domain</label>
+        <select id="rDomain">
+          <option value="">Select domain</option>
+          <option>AI & Deep Learning</option>
+          <option>Machine Learning</option>
+          <option>NLP</option>
+          <option>Computer Vision / YOLO</option>
+          <option>IoT</option>
+          <option>Data Science</option>
+          <option>Full Stack</option>
+          <option>Other</option>
+
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Your Rating</label>
+        <div class="stars-rating" id="starRating">
+          <button class="star-btn" data-v="1" onclick="setRating(1)">★</button>
+          <button class="star-btn" data-v="2" onclick="setRating(2)">★</button>
+          <button class="star-btn" data-v="3" onclick="setRating(3)">★</button>
+          <button class="star-btn" data-v="4" onclick="setRating(4)">★</button>
+          <button class="star-btn" data-v="5" onclick="setRating(5)">★</button>
+        </div>
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:1rem;">
+      <label>Your Review</label>
+      <textarea id="rText" rows="3" placeholder="Share your project experience, what you learned, how the team helped..."></textarea>
+    </div>
+
+    <!-- VIDEO UPLOAD -->
+    <div class="form-group" style="margin-bottom:1rem;">
+      <label>Upload Video Review <span style="color:var(--gold)">(max 5 min · MP4/MOV/WEBM)</span></label>
+      <div class="video-upload-zone" id="dropZone">
+        <input type="file" id="videoInput" accept="video/*" onchange="handleVideoSelect(event)">
+        <div class="upload-icon">🎬</div>
+        <div class="upload-title">Drag & drop your video here</div>
+        <div class="upload-note">or click to browse · max 5 minutes · MP4, MOV, WEBM</div>
+      </div>
+      <div class="video-preview-wrap" id="previewWrap">
+        <video id="previewVid" controls></video>
+        <div class="video-name" id="videoName"></div>
+        <div class="progress-bar-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
+      </div>
+    </div>
+
+    <div class="submit-area">
+      <button class="btn btn-primary" onclick="submitReview()">Submit Review ✨</button>
+      <span class="submit-note">Your review helps thousands of students trust us!</span>
+    </div>
+    <div class="success-msg" id="successMsg">
+      ✅ Thank you! Your review and video have been submitted. Our team will publish it shortly.
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo" style="display:flex;align-items:center;gap:.6rem;"><img src="logo.jpg" alt="Project Nest Logo" style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid rgba(212,168,83,0.3);">PROJECT <span>NEST</span></div>
+  <p>Premier IEEE & AI Projects · B.Tech, M.Tech, MCA, MSc, Diploma</p>
+  <p style="font-size:.78rem; color:var(--muted);">© 2025 Project Nest. All rights reserved.</p>
+</footer>
+
+<script>
+// ── PROJECT DATA ──
+const projects = [
+  {no:1,title:"Intelligent Attendance Monitoring System Using Facial Recognition",domain:"DL"},
+  {no:2,title:"YOLO-ESCA High-Performance Safety Helmet Detection Based on YOLOv5",domain:"DL"},
+  {no:3,title:"Automatic Blood Cell Detection Based on Advanced YOLOv5s Network",domain:"DL"},
+  {no:4,title:"Personal Protective Equipment Detection for Construction Workers — YOLOv5",domain:"DL"},
+  {no:5,title:"Multi-Class Kidney Abnormalities Detection via Computed Tomography",domain:"DL"},
+  {no:6,title:"Longitudinal Tear Detection of Conveyor Belt — Improved YOLOv7",domain:"DL"},
+  {no:7,title:"Automatic Thyroid Nodule Detection in Ultrasound — YOLOv5 Neural Network",domain:"DL"},
+  {no:8,title:"Wood Defect Detection for Small Targets Using Improved YOLOv7",domain:"DL"},
+  {no:9,title:"Improved YOLOv8 Algorithm for Rail Surface Defect Detection",domain:"DL"},
+  {no:10,title:"Efficient Insulator Defect Detection in Complex Transmission Line Backgrounds",domain:"DL"},
+  {no:11,title:"Improved Crow Search-Based Feature Selection and Ensemble Learning for IoT Intrusion Detection",domain:"ML"},
+  {no:12,title:"Hybrid Machine Learning Model for Botnet Attack Detection in IoT",domain:"ML"},
+  {no:13,title:"Incremental Majority Voting for Intrusion Detection System",domain:"ML"},
+  {no:14,title:"Novel Transfer Learning for Pomegranate Growth Stage Detection",domain:"ML"},
+  {no:15,title:"Ensemble Transfer Learning for Enhanced Breast Cancer Diagnosis",domain:"DL"},
+  {no:16,title:"Lesion-Based Diabetic Retinopathy Detection via Hybrid Deep Learning",domain:"DL"},
+  {no:17,title:"Inductive Transfer-Based Ensemble Deep Neural Networks for Kidney Stone Detection",domain:"DL"},
+  {no:18,title:"Plant Leaf Disease Classification — Capsule Network + Residual Network",domain:"DL"},
+  {no:19,title:"Pneumonia Detection Using Chest Radiographs With EfficientNetV2L",domain:"ML"},
+  {no:20,title:"Hybrid Feature Selection and Ensemble Stacking for Cardiovascular Disease",domain:"ML"},
+  {no:21,title:"Innovative Ensemble Deep Learning Clinical Decision Support for Diabetes Prediction",domain:"DL"},
+  {no:22,title:"Mulberry Leaf Disease Detection Using CNN-Based Android Application",domain:"DL"},
+  {no:23,title:"Heart Disease Prediction Using Ensemble-Based Cardiovascular Detection Networks",domain:"ML"},
+  {no:24,title:"Novel Transfer Learning Framework for Multimodal Skin Lesion Analysis",domain:"ML"},
+  {no:25,title:"ChurnNet: Deep Learning for Customer Churn Prediction in Telecom",domain:"ML"},
+  {no:26,title:"Facial Emotion Recognition via Lightweight CNN Model",domain:"DL"},
+  {no:27,title:"Reliable Deep Learning Model for Recyclable Waste Classification",domain:"DL"},
+  {no:28,title:"Deep Learning Architecture for Multi-Class Alzheimer's Disease Level Classification",domain:"DL"},
+  {no:29,title:"AI-Based Early Detection of Dengue Using CBC Data",domain:"DL"},
+  {no:30,title:"Hybrid Under/Oversampling for Imbalanced Credit Card Data",domain:"DL"},
+  {no:31,title:"Explainable AI for Glioma Prognosis with Transparent Machine Learning",domain:"ML"},
+  {no:32,title:"Efficient Computational Risk Prediction of Heart Diseases",domain:"DL"},
+  {no:33,title:"Machine Learning Algorithms for Classification of Sleep Disorders",domain:"DL"},
+  {no:34,title:"Text Data Augmentation for Fake News Classification",domain:"ML"},
+  {no:35,title:"Posts Quality Prediction for StackOverflow",domain:"ML"},
+  {no:36,title:"Medicinal Plant Classification Using Particle Swarm Optimized Cascaded Network",domain:"ML"},
+  {no:37,title:"LSTM-Based Jamming Detection in Wi-Fi IoT Systems",domain:"DL"},
+  {no:38,title:"Template Mining in Log File Classification",domain:"ML"},
+  {no:39,title:"Predicting Hospital Stay Length Using Explainable Machine Learning",domain:"ML"},
+  {no:40,title:"Online Recruitment Fraud Detection Using Deep Learning",domain:"DL"},
+  {no:41,title:"Residential Electricity Consumption Prediction — CNN-BiLSTM-SA",domain:"DL"},
+  {no:42,title:"Doctor or AI: Neural Network for Response Classification in Health Consultations",domain:"ML"},
+  {no:43,title:"Smell-Aware Bug Classification",domain:"ML"},
+  {no:44,title:"Machine Learning for Cellular Traffic Prediction Using Data Reduction",domain:"ML"},
+  {no:45,title:"Smart City Traffic Management — Stacking Ensemble Deep Learning",domain:"DL"},
+  {no:46,title:"Bayesian Optimized Deep Learning for State-of-Charge Estimation in EV Batteries",domain:"ML"},
+  {no:47,title:"Semi-Supervised Learning for Quality-Based Web Service Classification",domain:"ML"},
+  {no:48,title:"Automatic Player Face Detection and Recognition in Cricket Games",domain:"DL"},
+  {no:49,title:"CIFAKE: AI-Generated Synthetic Image Classification and Explainability",domain:"DL"},
+  {no:50,title:"Surya Namaskar Yoga Asanas Classification Using Deep Learning",domain:"DL"},
+  {no:51,title:"Dark Web Classification Based on TextCNN and Topic Modelling",domain:"DL"},
+  {no:52,title:"Drug-Drug Interaction Detection Using Graph Neural Networks",domain:"ML"},
+  {no:53,title:"Detecting Abnormal Activities in Online Exams with Pre-Trained CNNs",domain:"DL"},
+  {no:54,title:"Enhancing Gun Detection with Transfer Learning and Audio Classification",domain:"DL"},
+  {no:55,title:"Software Fault Prediction via Spider Wasp Optimization Algorithm",domain:"ML"},
+  {no:56,title:"Ensemble-Based Online Machine Learning for Telemarketing Success",domain:"ML"},
+  {no:57,title:"Employee Turnover Prediction with Knowledge Graphs and Explainable AI",domain:"ML"},
+  {no:58,title:"Forecasting Journal Impact Factor Under Missing Values",domain:"ML"},
+  {no:59,title:"Identification of Non-Speaking Individuals Using Non-verbal Vocalizations",domain:"ML"},
+  {no:60,title:"Asphalt Crack Classification with Novel Feature Selection Post-Earthquake",domain:"ML"},
+  {no:61,title:"Legal Document Similarity Matching Based on Ensemble Learning",domain:"ML"},
+  {no:62,title:"Live Event Detection for Safety Using NLP and Deep Learning",domain:"ML"},
+  {no:63,title:"Tooth Position Detection by YOLOv8 and Dental Problems via CNN",domain:"DL"},
+  {no:64,title:"Hybrid CNN-LSTM for Duplicate Question Detection on QA Platforms",domain:"DL"},
+  {no:65,title:"Software Defect Prediction Using Intelligent Ensemble-Based Model",domain:"ML"},
+  {no:66,title:"Evasion Attacks and Defense for ML-Based Web Phishing Classifiers",domain:"ML"},
+  {no:67,title:"Deepfake Detection on Social Media Using FastText Embeddings",domain:"NLP"},
+  {no:68,title:"Data-Driven Energy Economy Prediction for Electric City Buses",domain:"ML"},
+  {no:69,title:"Adaptive Feature Fusion for Origin-Destination Flow Prediction in Metro Systems",domain:"ML"},
+  {no:70,title:"Multi-Perspective Fraud Detection for E-commerce Transactions",domain:"ML"},
+  {no:71,title:"Embryo Classification Using Microscopic Images",domain:"DL"},
+  {no:72,title:"Nature-Based Bug Report Prediction via Ensemble Machine Learning",domain:"NLP"},
+  {no:73,title:"Automated Road Damage Detection Using UAV Images and Deep Learning",domain:"YOLO"},
+  {no:74,title:"Learning Behaviour Analysis and Prediction for College Students",domain:"ML"},
+  {no:75,title:"Hybrid Model to Predict Dissolved Oxygen in Intensive Aquaculture",domain:"DL"},
+  {no:76,title:"Deep Learning for Forest Wildfire Detection",domain:"DL"},
+  {no:77,title:"Air Quality Index Forecasting via Genetic Algorithm Improved Extreme Learning",domain:"ML"},
+  {no:78,title:"Wild Animal Activity Detection Alert Using Hybrid Deep Neural Networks",domain:"DL"},
+  {no:79,title:"Water Stress Classification and Forecasting in Tomato Plants",domain:"ML"},
+  {no:80,title:"Autonomous Landing Scene Recognition for Drones via Transfer Learning",domain:"DL"},
+  {no:81,title:"Wild Bird Species Identification — Lightweight Model with Frequency Dynamic Convolution",domain:"DL"},
+  {no:82,title:"CNN-LSTM Driving Style Classification from Driver Time Series Data",domain:"DL"},
+  {no:83,title:"Intelligent Framework for Detecting Predatory Publishing Venues",domain:"NLP"},
+  {no:84,title:"Ransomware Attack Detection Using Processor and Disk Usage Data",domain:"ML"},
+  {no:85,title:"Forecasting National-Level Self-Harm Trends with Social Networks",domain:"ML"},
+  {no:86,title:"PhishCatcher: Client-Side Defence Against Web Spoofing Using ML",domain:"ML"},
+  {no:87,title:"Alzheimer's Disease Diagnosis Using CNN on MRI Hippocampus Images",domain:"DL"},
+  {no:88,title:"Detecting Novelty Seeking from Online Travel Reviews — Deep Learning",domain:"NLP"},
+  {no:89,title:"Pain Recognition With Physiological Signals Using Multi-Level Context",domain:"ML"},
+  {no:90,title:"Tongue Colour Classification in TCM via Knowledge Distillation",domain:"DL"},
+  {no:91,title:"Automated Stroke Prediction Using Explainable Machine Learning + Web App",domain:"ML"},
+  {no:92,title:"Time Series Forecasting for Food Demand Supply Chain",domain:"ML"},
+  {no:93,title:"Short-Term Arrival Delay Time Prediction in Freight Rail Operations",domain:"ML"},
+  {no:94,title:"Solar Cell Surface Defect Detection with Optimized YOLOv5",domain:"DL"},
+  {no:95,title:"Deep Transfer Learning for Parkinson's Disease Detection",domain:"ML"},
+  {no:96,title:"Nighttime Pedestrian Detection with Visual and Millimeter-Wave Radar Fusion",domain:"DL"},
+  {no:97,title:"3D-CNN and Autoencoder for Gas Detection in Hyperspectral Images",domain:"DL"},
+  {no:98,title:"Human Behaviour Recognition via Multiscale Convolutional Neural Network",domain:"DL"},
+  {no:99,title:"Two-Stage Job Title Identification System for Online Job Advertisements",domain:"ML"},
+  {no:100,title:"Darknet Traffic Analysis: Modified Tor Traffic Classification",domain:"ML"},
+  {no:101,title:"Stacked Autoencoder-Based Intrusion Detection for Financial Fraud",domain:"DL"},
+  {no:102,title:"ML Framework for DDoS Attack Detection in IoT",domain:"ML"},
+  {no:103,title:"False Positive Identification in Intrusion Detection Using Explainable AI",domain:"ML"},
+  {no:104,title:"ML-Based Cyberattacks Detector in SDN for Healthcare",domain:"ML"},
+  {no:105,title:"YARS-IDS: Novel IDS for Multi-Class Classification",domain:"ML"},
+  {no:106,title:"Data Balancing and CNN-Based Network Intrusion Detection System",domain:"DL"},
+  {no:107,title:"Deep Learning in Cervical Cancer Diagnosis",domain:"ML"},
+  {no:108,title:"Enhanced DDoS Detection Using Machine Learning",domain:"ML"},
+  {no:109,title:"ML Approach to Anomaly Detection in IoT Devices",domain:"ML"},
+  {no:110,title:"DeepSkin: Deep Learning for Skin Cancer Classification",domain:"DL"},
+  {no:111,title:"Hybrid Feature Fusion for Coffee Leaf Disease Classification",domain:"DL"},
+  {no:112,title:"FieldPlant Dataset for Plant Disease Detection with Deep Learning",domain:"DL"},
+  {no:114,title:"Pest Detection and Classification in Peanut Crops Using CNN and MFO",domain:"DL"},
+  {no:115,title:"PiTLiD: Plant Disease Identification from Leaf Images via CNN",domain:"DL"},
+  {no:116,title:"DeepCurvMRI: Early Detection of Alzheimer's Disease from MRI",domain:"DL"},
+  {no:117,title:"Cyberbullying Detection Based on Emotion Analysis",domain:"DL"},
+  {no:118,title:"Political Security Threat Prediction Using Hybrid Lexicon and ML",domain:"NLP"},
+  {no:119,title:"Classifying European Court of Human Rights Cases Using Transformers",domain:"ML"},
+  {no:120,title:"Stock Price Prediction Model Based on Investor Sentiment and Deep Learning",domain:"DL"},
+  {no:121,title:"FFM: Flood Forecasting Model Using Federated Learning",domain:"ML"},
+  {no:122,title:"Hybrid Information Mixing Module for Stock Movement Prediction",domain:"ML"},
+];
+
+const badgeClass = {DL:'badge-dl',ML:'badge-ml',NLP:'badge-nlp',YOLO:'badge-yolo'};
+const badgeLabel = {DL:'Deep Learning',ML:'Machine Learning',NLP:'NLP',YOLO:'YOLO'};
+
+function renderProjects(filter='ALL'){
+  const grid = document.getElementById('projectsGrid');
+  const filtered = filter === 'ALL' ? projects : projects.filter(p => p.domain === filter || p.domain.includes(filter));
+  const show = filtered.slice(0, 24);
+  grid.innerHTML = show.map(p => `
+    <div class="project-card">
+      <span class="badge ${badgeClass[p.domain]||'badge-dl'}">${badgeLabel[p.domain]||p.domain}</span>
+      <h4>${p.title}</h4>
+      <p class="project-sno">#${p.no}</p>
+    </div>
+  `).join('');
+  if(filtered.length > 24){
+    grid.innerHTML += `<div style="grid-column:1/-1;text-align:center;padding:2rem 0;color:var(--muted);font-size:.9rem;">
+      + ${filtered.length - 24} more titles available — <a href="#reviews" style="color:var(--gold);text-decoration:none;">Contact us to see all</a>
+    </div>`;
+  }
+}
+function filterProjects(domain, btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProjects(domain);
+}
+renderProjects();
+
+// ── RATING ──
+let userRating = 0;
+function setRating(v){
+  userRating = v;
+  document.querySelectorAll('.star-btn').forEach((b,i) => b.classList.toggle('lit', i < v));
+}
+
+// ── VIDEO SELECT ──
+let selectedVideoFile = null;
+function handleVideoSelect(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  if(!file.type.startsWith('video/')){
+    alert('Please select a video file (MP4, MOV, WEBM).'); return;
+  }
+  const MAX_BYTES = 500 * 1024 * 1024;
+  if(file.size > MAX_BYTES){ alert('File too large. Please keep it under 500MB.'); return; }
+  selectedVideoFile = file;
+  const url = URL.createObjectURL(file);
+  const vid = document.getElementById('previewVid');
+  vid.src = url;
+  vid.onloadedmetadata = () => {
+    if(vid.duration > 310){
+      alert('Video must be 5 minutes or less. Please trim and re-upload.');
+      selectedVideoFile = null;
+      document.getElementById('previewWrap').style.display = 'none';
+      return;
+    }
+  };
+  document.getElementById('previewWrap').style.display = 'block';
+  document.getElementById('videoName').textContent = file.name;
+}
+
+// drag & drop
+const dz = document.getElementById('dropZone');
+dz.addEventListener('dragover', e=>{e.preventDefault(); dz.classList.add('drag');});
+dz.addEventListener('dragleave', ()=>dz.classList.remove('drag'));
+dz.addEventListener('drop', e=>{
+  e.preventDefault(); dz.classList.remove('drag');
+  const f = e.dataTransfer.files[0];
+  if(f){ document.getElementById('videoInput').files = e.dataTransfer.files; handleVideoSelect({target:{files:[f]}}); }
+});
+
+// ── SUBMIT ──
+let userReviews = [];
+let userVideos = [];
+
+function submitReview(){
+  const name = document.getElementById('rName').value.trim();
+  const course = document.getElementById('rCourse').value.trim();
+  const domain = document.getElementById('rDomain').value;
+  const text = document.getElementById('rText').value.trim();
+  if(!name||!course||!domain||!text||!userRating){
+    alert('Please fill in all fields and select a rating.'); return;
+  }
+
+  const initials = name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  const colors = [
+    ['rgba(91,107,248,0.15)','#818CF8'],
+    ['rgba(16,185,129,0.12)','#6EE7B7'],
+    ['rgba(245,158,11,0.12)','#FCD34D'],
+    ['rgba(212,168,83,0.15)','#D4A853'],
+    ['rgba(239,68,68,0.12)','#FCA5A5'],
+  ];
+  const col = colors[userReviews.length % colors.length];
+  const stars = '★'.repeat(userRating) + '☆'.repeat(5-userRating);
+  const hasVideo = !!selectedVideoFile;
+
+  const card = document.createElement('div');
+  card.className = 'review-card';
+  card.style.animation = 'fadeUp .5s ease both';
+  card.innerHTML = `
+    <div class="review-stars">${stars}</div>
+    <p class="review-text">"${text}"</p>
+    <div class="reviewer">
+      <div class="reviewer-av" style="background:${col[0]};color:${col[1]}">${initials}</div>
+      <div><div class="reviewer-name">${name}</div><div class="reviewer-role">${course} · ${domain}</div></div>
+    </div>
+    ${hasVideo ? '<div class="review-video-badge">▶ Video review uploaded</div>' : ''}
+  `;
+  document.getElementById('userReviewsGrid').prepend(card);
+  userReviews.push({name,course,domain,text,stars,hasVideo});
+
+  // if video, add to showcase
+  if(selectedVideoFile && hasVideo){
+    const vurl = URL.createObjectURL(selectedVideoFile);
+    const vcard = document.createElement('div');
+    vcard.className = 'video-card';
+    vcard.style.animation = 'fadeUp .5s ease both';
+    vcard.innerHTML = `
+      <div class="video-thumb">
+        <video src="${vurl}" controls style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+      </div>
+      <div class="video-info"><h4>${name}'s Project Demo</h4><p>${domain} · ${course}</p></div>
+    `;
+    document.getElementById('userVideosGrid').prepend(vcard);
+  }
+
+  // simulate progress
+  const pw = document.getElementById('progressWrap');
+  const pb = document.getElementById('progressBar');
+  if(hasVideo){ pw.style.display='block'; let p=0; const iv=setInterval(()=>{p+=5;pb.style.width=p+'%';if(p>=100)clearInterval(iv);},60); }
+
+  document.getElementById('successMsg').style.display = 'block';
+  document.getElementById('rName').value='';
+  document.getElementById('rCourse').value='';
+  document.getElementById('rDomain').value='';
+  document.getElementById('rText').value='';
+  setRating(0);
+  selectedVideoFile = null;
+  document.getElementById('previewWrap').style.display='none';
+  document.getElementById('videoName').textContent='';
+
+  setTimeout(()=>{document.getElementById('successMsg').style.display='none';},5000);
+
+  document.getElementById('reviews').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+<style>
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+  }
+  .wa-bubble {
+    background: #fff; color: #111; font-family: 'DM Sans', sans-serif;
+    font-size: .85rem; font-weight: 600; padding: .6rem 1.1rem;
+    border-radius: 14px 14px 0 14px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    white-space: nowrap; animation: bubblePop .4s ease both;
+    position: relative;
+  }
+  .wa-bubble::after {
+    content:''; position:absolute; bottom:-9px; right:0;
+    border-width:9px 9px 0 0; border-style:solid;
+    border-color:#fff transparent transparent transparent;
+  }
+  .wa-btn {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: #25D366;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.55);
+    text-decoration: none; position: relative;
+    animation: waPulse 2.2s infinite;
+    transition: transform .2s;
+  }
+  .wa-btn:hover { transform: scale(1.1); }
+  .wa-btn svg { width: 34px; height: 34px; }
+  .wa-badge {
+    position: absolute; top: -3px; right: -3px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: #ef4444; color: #fff;
+    font-size: .68rem; font-weight: 800; font-family:'Syne',sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid #0A0A0F;
+  }
+  @keyframes waPulse {
+    0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,0.55); }
+    50%      { box-shadow: 0 4px 40px rgba(37,211,102,0.9), 0 0 0 12px rgba(37,211,102,0.1); }
+  }
+  @keyframes bubblePop {
+    from { opacity:0; transform: scale(.8) translateY(10px); }
+    to   { opacity:1; transform: scale(1) translateY(0); }
+  }
+</style>
+
+<div class="wa-float">
+  <div class="wa-bubble" id="waBubble">💬 Chat with us — We reply fast!</div>
+  <a class="wa-btn"
+     href="https://wa.me/917981184638?text=Hello%20Project%20Nest%2C%20I%20want%20to%20know%20more%20about%20your%20projects!"
+     target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#fff">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    <div class="wa-badge">1</div>
+  </a>
+</div>
+
+<script>
+  setTimeout(()=>{
+    const b = document.getElementById('waBubble');
+    if(b){ b.style.transition='opacity .5s'; b.style.opacity='0'; setTimeout(()=>b.remove(),500); }
+  }, 7000);
+</script>
